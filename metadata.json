@@ -1,0 +1,54 @@
+{
+  "name": "puppet-vaultwarden",
+  "version": "0.1.0",
+  "author": "Evan CHALLIAS",
+  "license": "AGPL-3.0-only",
+  "summary": "Install and configure a Vaultwarden server, compiled from source, behind your reverse proxy",
+  "source": "https://gitlab.com/Tonguechaude/puppet-vaultwarden.git",
+  "project_page": "https://gitlab.com/Tonguechaude/puppet-vaultwarden",
+  "issues_url": "https://gitlab.com/Tonguechaude/puppet-vaultwarden/-/issues",
+  "dependencies": [
+    {
+      "name": "puppetlabs/stdlib",
+      "version_requirement": ">= 9.0.0 < 11.0.0"
+    },
+    {
+      "name": "puppet/archive",
+      "version_requirement": ">= 7.0.0 < 9.0.0"
+    },
+    {
+      "name": "dp/rustup",
+      "version_requirement": ">= 0.2.0 < 1.0.0"
+    },
+    {
+      "name": "puppet/systemd",
+      "version_requirement": ">= 4.0.0 < 10.0.0"
+    },
+    {
+      "name": "puppet/logrotate",
+      "version_requirement": ">= 6.0.0 < 10.0.0"
+    }
+  ],
+  "requirements": [
+    {
+      "name": "openvox",
+      "version_requirement": ">= 7.0.0 < 9.0.0"
+    }
+  ],
+  "operatingsystem_support": [
+    {
+      "operatingsystem": "Ubuntu",
+      "operatingsystemrelease": [
+        "24.04"
+      ]
+    }
+  ],
+  "tags": [
+    "vaultwarden",
+    "bitwarden",
+    "password",
+    "passwordmanager",
+    "security",
+    "systemd"
+  ]
+}

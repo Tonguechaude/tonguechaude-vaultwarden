@@ -1,0 +1,33 @@
+# Managed by Puppet — local changes will be overwritten.
+[Unit]
+Description=Vaultwarden server
+Documentation=https://github.com/dani-garcia/vaultwarden
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<%= $vaultwarden::vw_user %>
+Group=<%= $vaultwarden::vw_group %>
+WorkingDirectory=<%= $vaultwarden::data_dir %>
+ExecStart=<%= $vaultwarden::vw_path %>/vaultwarden-<%= $vaultwarden::vw_version %>/target/release/vaultwarden
+EnvironmentFile=/etc/vaultwarden/vaultwarden.env
+
+Restart=always
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=<%= $vaultwarden::data_dir %>
+<% if $vaultwarden::log_file { -%>
+ReadWritePaths=<%= dirname($vaultwarden::log_file) %>
+<% } -%>
+<% if $vaultwarden::vw_port < 1024 { -%>
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+<% } -%>
+
+[Install]
+WantedBy=multi-user.target
