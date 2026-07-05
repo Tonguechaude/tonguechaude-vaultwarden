@@ -34,7 +34,10 @@ Initial release.
 
 **Bugfixes**
 
-* None (initial release).
+* Free-form secrets (`admin_token`, `smtp_password`) are now quoted and
+  escaped for systemd `EnvironmentFile` semantics: raw values containing
+  backslashes or double quotes were silently mangled before reaching
+  vaultwarden (e.g. SMTP auth failing with 535 despite correct credentials).
 
 **Known Issues**
 

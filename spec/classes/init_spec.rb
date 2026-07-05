@@ -61,6 +61,24 @@ describe 'vaultwarden' do
         it { is_expected.not_to contain_class('vaultwarden::web_vault') }
       end
 
+      context 'with secrets containing systemd EnvironmentFile special characters' do
+        let(:params) do
+          {
+            admin_token: sensitive('tok\\en"1'),
+            mail_ensure: 'present',
+            smtp_host: 'smtp.example.org',
+            smtp_from: 'vault@example.org',
+            smtp_password: sensitive('SY(sviU[FV,MIq@G1\\B8'),
+          }
+        end
+
+        it 'quotes and escapes them so systemd hands them over verbatim' do
+          is_expected.to contain_file('/etc/vaultwarden/vaultwarden.env')
+            .with_content(%r{^ADMIN_TOKEN="tok\\\\en\\"1"$})
+            .with_content(%r{^SMTP_PASSWORD="SY\(sviU\[FV,MIq@G1\\\\B8"$})
+        end
+      end
+
       context 'with a db_password containing URI-reserved characters' do
         let(:params) { { db_password: sensitive('p@ss:word/50%') } }
 
