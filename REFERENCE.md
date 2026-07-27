@@ -20,6 +20,11 @@
 
 ### Functions
 
+* [`vaultwarden::env_escape`](#vaultwarden--env_escape): Quotes a value for safe use in a systemd EnvironmentFile.
+systemd treats backslash as an escape character and strips unquoted
+leading/trailing whitespace, so raw secrets containing '\' or '"' would
+be silently mangled before the service sees them. Wrapping the value in
+double quotes with '\' and '"' escaped makes systemd hand it over verbatim.
 * [`vaultwarden::url_encode`](#vaultwarden--url_encode): Percent-encodes a string for safe use as a URI component,
 e.g. the userinfo (user/password) part of a DATABASE_URL. Unlike the
 removed stdlib uriescape, this also encodes reserved delimiters
@@ -439,6 +444,28 @@ Data type: `Enum['present', 'absent']`
 Default value: `'present'`
 
 ## Functions
+
+### <a name="vaultwarden--env_escape"></a>`vaultwarden::env_escape`
+
+Type: Ruby 4.x API
+
+Quotes a value for safe use in a systemd EnvironmentFile.
+systemd treats backslash as an escape character and strips unquoted
+leading/trailing whitespace, so raw secrets containing '\' or '"' would
+be silently mangled before the service sees them. Wrapping the value in
+double quotes with '\' and '"' escaped makes systemd hand it over verbatim.
+
+#### `vaultwarden::env_escape(String $str)`
+
+The vaultwarden::env_escape function.
+
+Returns: `String` the double-quoted, escaped value
+
+##### `str`
+
+Data type: `String`
+
+The value to quote
 
 ### <a name="vaultwarden--url_encode"></a>`vaultwarden::url_encode`
 

@@ -14,10 +14,6 @@ begin
   require 'voxpupuli/release/rake_tasks'
 rescue LoadError
   # only available if gem group releases is installed
-else
-  # Github Changelog Generator configuration
-  GCGConfig.user = 'Tonguechaude' # your GitHub namespace
-  GCGConfig.project = 'Tonguechaude-puppet-vaultwarden' # the module repository name
 end
 
 desc "Run main 'test' task and report merged results to coveralls"
