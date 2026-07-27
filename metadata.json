@@ -1,6 +1,6 @@
 {
   "name": "puppet-vaultwarden",
-  "version": "0.1.0",
+  "version": "0.1.1-rc0",
   "author": "Evan CHALLIAS",
   "license": "AGPL-3.0-only",
   "summary": "Install and configure a Vaultwarden server, compiled from source, behind your reverse proxy",
