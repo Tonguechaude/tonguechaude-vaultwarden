@@ -2,9 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## Release 0.2.0 (2026-07-27)
+## Release 0.2.1 (2026-08-03)
+* fix: metadata module name #4
+* fix: replicate symlink system for webvault + fix psql errors version #5
 
+## Release 0.2.0 (2026-07-27)
 * feat: prepare module for release #2
+
 
 ## Release 0.1.0 (2026-07-04)
 
