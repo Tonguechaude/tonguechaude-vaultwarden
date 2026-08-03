@@ -36,7 +36,7 @@
 # @param wv_download_url Base URL for the frontend release
 # @param wv_version The tag of vaultwarden frontend
 # @param wv_ensure Whether to install or remove the frontend
-# @param web_vault_dir Path served as WEB_VAULT_FOLDER (defaults to ${data_dir}/web-vault)
+# @param web_vault_dir Path served as WEB_VAULT_FOLDER (defaults to ${data_dir}/web-vault-${wv_version})
 # @param vw_address Address vaultwarden binds to (ROCKET_ADDRESS). Defaults to
 #   loopback: vaultwarden is meant to sit behind a TLS reverse proxy on the same
 #   host. Set to '0.0.0.0' only if the proxy runs elsewhere.

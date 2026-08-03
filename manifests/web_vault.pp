@@ -12,7 +12,7 @@ class vaultwarden::web_vault {
   $wv_version      = $vaultwarden::wv_version
   $wv_ensure       = $vaultwarden::wv_ensure
 
-  $_wv_dir     = "${data_dir}/web-vault"
+  $_wv_dir     = "${data_dir}/web-vault-${wv_version}"
   $_wv_tarball = "${data_dir}/bw_web_${wv_version}.tar.gz"
   $_wv_url     = "${wv_download_url}${wv_version}/bw_web_${wv_version}.tar.gz"
 
