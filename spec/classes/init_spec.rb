@@ -16,6 +16,19 @@ describe 'vaultwarden' do
       end
 
       context 'with manage_db and a db_password' do
+        # puppetlabs-postgresql can't auto-detect a default version on OS
+        # releases newer than its own internal table (e.g. Ubuntu 26.04 at
+        # the time of writing); pin it, same as a real deployer would.
+        let(:pre_condition) do
+          <<~PUPPET
+            if $facts['os']['release']['major'] == '26.04' {
+              class { 'postgresql::globals':
+                manage_package_repo => false,
+                version             => '18',
+              }
+            }
+          PUPPET
+        end
         let(:params) do
           {
             manage_db: true,
