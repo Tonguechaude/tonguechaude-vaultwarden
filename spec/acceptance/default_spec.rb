@@ -6,6 +6,7 @@ describe 'vaultwarden class' do
   context 'with default parameters' do
     it 'works idempotently with no errors' do
       pp = <<-EOS
+        #{POSTGRESQL_GLOBALS_PIN}
         class { 'vaultwarden':
           domain      => 'https://localhost',
           db_backend  => 'postgresql',
@@ -47,6 +48,7 @@ describe 'vaultwarden class' do
   context 'with an admin token' do
     it 'works idempotently with no errors' do
       pp = <<-EOS
+        #{POSTGRESQL_GLOBALS_PIN}
         class { 'vaultwarden':
           domain      => 'https://localhost',
           db_backend  => 'postgresql',
@@ -68,6 +70,7 @@ describe 'vaultwarden class' do
   context 'with SMTP enabled' do
     it 'works idempotently with no errors' do
       pp = <<-EOS
+        #{POSTGRESQL_GLOBALS_PIN}
         class { 'vaultwarden':
           domain        => 'http://localhost:8080',
           db_backend    => 'postgresql',

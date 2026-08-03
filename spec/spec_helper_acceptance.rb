@@ -75,4 +75,13 @@ RSpec.configure do |c|
   end
 end
 
+POSTGRESQL_GLOBALS_PIN = <<~PUPPET
+  if $facts['os']['release']['major'] == '26.04' {
+    class { 'postgresql::globals':
+      manage_package_repo => false,
+      version             => '18',
+    }
+  }
+PUPPET
+
 Dir['./spec/support/acceptance/**/*.rb'].sort.each { |f| require f }

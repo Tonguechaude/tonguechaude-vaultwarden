@@ -65,11 +65,21 @@ toolchain on the node. Subsequent runs are no-ops.
 
 ### Setup requirements
 
-* Ubuntu 24.04 with OpenVox 7 or 8;
+* Ubuntu 24.04 or 26.04 with OpenVox 7 or 8;
 * hard dependencies: `puppetlabs/stdlib`, `puppet/archive`, `dp/rustup`,
   `puppet/systemd`, `puppet/logrotate`;
 * soft dependencies (only needed with `manage_db => true`):
-  `puppetlabs/postgresql` or `puppetlabs/mysql`.
+  `puppetlabs/postgresql` or `puppetlabs/mysql`. On an OS release newer than
+  what `puppetlabs/postgresql` recognizes (e.g. Ubuntu 26.04 at the time of
+  writing), it cannot auto-detect a default PostgreSQL version and fails
+  with "No preferred version defined or automatically detected." Pin it
+  yourself:
+  ```puppet
+  class { 'postgresql::globals':
+    manage_package_repo => false,
+    version             => '18', # whatever your distro packages
+  }
+  ```
 
 ### Beginning with puppet-vaultwarden
 
@@ -198,7 +208,7 @@ See [REFERENCE.md](REFERENCE.md) for the full parameter documentation
 
 ## Limitations
 
-* **Only Ubuntu 24.04 is supported and tested.**
+* **Only Ubuntu 24.04 and 26.04 are supported and tested.**
 * Vaultwarden is **compiled from source on the node**: long first run, build
   toolchain installed on the server. If you want prebuilt binaries or
   containers, this module is not the right tool.
