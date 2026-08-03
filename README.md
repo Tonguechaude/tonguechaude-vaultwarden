@@ -1,4 +1,4 @@
-# puppet-vaultwarden
+# tonguechaude-vaultwarden
 
 Installs and configures a [Vaultwarden](https://github.com/dani-garcia/vaultwarden)
 server (an alternative server implementation of the Bitwarden Client API),
@@ -8,9 +8,9 @@ compiled from source, with the prebuilt web-vault frontend.
 
 1. [Description](#description)
 1. [Setup](#setup)
-    * [What puppet-vaultwarden affects](#what-puppet-vaultwarden-affects)
+    * [What tonguechaude-vaultwarden affects](#what-tonguechaude-vaultwarden-affects)
     * [Setup requirements](#setup-requirements)
-    * [Beginning with puppet-vaultwarden](#beginning-with-puppet-vaultwarden)
+    * [Beginning with tonguechaude-vaultwarden](#beginning-with-tonguechaude-vaultwarden)
 1. [Usage](#usage)
     * [Full example](#full-example)
     * [Putting a TLS reverse proxy in front](#putting-a-tls-reverse-proxy-in-front)
@@ -41,7 +41,7 @@ firewall: those belong to your profile (see
 
 ## Setup
 
-### What puppet-vaultwarden affects
+### What tonguechaude-vaultwarden affects
 
 * a `vaultwarden` system user and group (with a home directory holding the
   Rust toolchain and cargo caches);
@@ -81,7 +81,7 @@ toolchain on the node. Subsequent runs are no-ops.
   }
   ```
 
-### Beginning with puppet-vaultwarden
+### Beginning with tonguechaude-vaultwarden
 
 Smallest useful deployment (sqlite backend, no external services):
 
@@ -224,4 +224,4 @@ See [REFERENCE.md](REFERENCE.md) for the full parameter documentation
 ## Development
 
 Pull requests are welcome on
-[GitLab](https://gitlab.com/Tonguechaude/puppet-vaultwarden).
+[GitLab](https://gitlab.com/Tonguechaude/tonguechaude-vaultwarden).

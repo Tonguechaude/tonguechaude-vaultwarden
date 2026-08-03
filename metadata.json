@@ -1,12 +1,12 @@
 {
-  "name": "puppet-vaultwarden",
+  "name": "tonguechaude-vaultwarden",
   "version": "0.2.0",
   "author": "Evan CHALLIAS",
   "license": "AGPL-3.0-only",
   "summary": "Install and configure a Vaultwarden server, compiled from source, behind your reverse proxy",
-  "source": "https://gitlab.com/Tonguechaude/puppet-vaultwarden.git",
-  "project_page": "https://gitlab.com/Tonguechaude/puppet-vaultwarden",
-  "issues_url": "https://gitlab.com/Tonguechaude/puppet-vaultwarden/-/issues",
+  "source": "https://gitlab.com/Tonguechaude/tonguechaude-vaultwarden.git",
+  "project_page": "https://gitlab.com/Tonguechaude/tonguechaude-vaultwarden",
+  "issues_url": "https://gitlab.com/Tonguechaude/tonguechaude-vaultwarden/-/issues",
   "dependencies": [
     {
       "name": "puppetlabs/stdlib",
