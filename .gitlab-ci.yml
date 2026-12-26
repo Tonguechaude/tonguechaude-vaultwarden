@@ -1,0 +1,68 @@
+---
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # avoid duplicate branch + MR pipelines
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages:
+  - syntax
+  - unit
+  - acceptance
+
+# syntax and unit run in voxbox: gems are preinstalled in its own bundle,
+# so the voxbox Rakefile must be used (the module Gemfile is not installed)
+.voxbox:
+  image:
+    name: ghcr.io/voxpupuli/voxbox:10.2.0-openvox8
+    entrypoint: [""]
+  variables:
+    RAKE: bundle exec rake -f /opt/voxbox/Rakefile
+
+syntax:
+  extends: .voxbox
+  stage: syntax
+  script:
+    - $RAKE syntax lint metadata_lint rubocop strings:validate:reference
+      check:git_ignore check:dot_underscore check:test_file check:trailing_whitespace
+
+unit:
+  extends: .voxbox
+  stage: unit
+  needs: [syntax]
+  script:
+    - $RAKE parallel_spec
+
+# acceptance runs on the beaker shell runner (rbenv + rootless docker) with the module Gemfile
+acceptance:
+  stage: acceptance
+  needs: [unit]
+  timeout: 3h
+  parallel:
+    matrix:
+      - RUBY_VERSION: ["4.0.10"]
+        OPENVOX_GEM_VERSION: ["~> 8"]
+        BEAKER_PUPPET_COLLECTION: ["openvox8"]
+        BEAKER_SETFILE:
+          - "ubuntu2404-64"
+          - "ubuntu2604-64"
+  variables:
+    RBENV_VERSION: ${RUBY_VERSION}
+    BUNDLE_WITHOUT: "development:release"
+  cache:
+    key: "gems-ruby-${RUBY_VERSION}"
+    paths:
+      - vendor/bundle
+  before_script:
+    - export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
+    - ruby --version
+    - bundle config set --local path "vendor/bundle"
+    - bundle install --jobs $(nproc)
+    - bundle clean
+  script:
+    - bundle exec rake beaker
+  tags:
+    - beaker-acceptance
