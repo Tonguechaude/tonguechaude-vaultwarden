@@ -2,10 +2,11 @@
 
 require 'erb'
 
-# @summary Percent-encodes a string for safe use as a URI component,
-#   e.g. the userinfo (user/password) part of a DATABASE_URL. Unlike the
-#   removed stdlib uriescape, this also encodes reserved delimiters
-#   (@, :, /, ...), which is what a component needs.
+# Meant for e.g. the userinfo (user/password) part of a DATABASE_URL. Unlike
+# the removed stdlib uriescape, this also encodes reserved delimiters
+# (@, :, /, ...), which is what a component needs.
+#
+# @summary Percent-encodes a string for safe use as a URI component.
 Puppet::Functions.create_function(:'vaultwarden::url_encode') do
   # @param str The string to encode
   # @return [String] the percent-encoded string

@@ -27,8 +27,8 @@
 #   conflicts with the per-user Rust toolchain installed by the module.
 #   Set to false if you need the distro package for something else (compilation
 #   will then likely fail). Only effective when manage_dependencies is true.
-# @param ensure 'present' installs and runs vaultwarden. 'absent' stops and
-#   removes the service, its unit file, the configuration (/etc/vaultwarden),
+# @param ensure Whether vaultwarden is installed: present installs and runs
+#   it, absent stops and removes the service, its unit file, the configuration (/etc/vaultwarden),
 #   the sources (vw_path) and the vaultwarden user/group. The data directory
 #   (data_dir: database, attachments, ...) is deliberately kept; remove it
 #   manually once you have a backup.

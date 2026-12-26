@@ -21,14 +21,7 @@
 ### Functions
 
 * [`vaultwarden::env_escape`](#vaultwarden--env_escape): Quotes a value for safe use in a systemd EnvironmentFile.
-systemd treats backslash as an escape character and strips unquoted
-leading/trailing whitespace, so raw secrets containing '\' or '"' would
-be silently mangled before the service sees them. Wrapping the value in
-double quotes with '\' and '"' escaped makes systemd hand it over verbatim.
-* [`vaultwarden::url_encode`](#vaultwarden--url_encode): Percent-encodes a string for safe use as a URI component,
-e.g. the userinfo (user/password) part of a DATABASE_URL. Unlike the
-removed stdlib uriescape, this also encodes reserved delimiters
-(@, :, /, ...), which is what a component needs.
+* [`vaultwarden::url_encode`](#vaultwarden--url_encode): Percent-encodes a string for safe use as a URI component.
 
 ## Classes
 
@@ -55,7 +48,7 @@ The following parameters are available in the `vaultwarden` class:
 * [`manage_db`](#-vaultwarden--manage_db)
 * [`manage_dependencies`](#-vaultwarden--manage_dependencies)
 * [`purge_distro_rustup`](#-vaultwarden--purge_distro_rustup)
-* [`ensureinstallsandrunsvaultwarden.stopsand`](#-vaultwarden--ensureinstallsandrunsvaultwarden-stopsand)
+* [`ensure`](#-vaultwarden--ensure)
 * [`web_vault`](#-vaultwarden--web_vault)
 * [`wv_download_url`](#-vaultwarden--wv_download_url)
 * [`wv_version`](#-vaultwarden--wv_version)
@@ -81,7 +74,6 @@ The following parameters are available in the `vaultwarden` class:
 * [`smtp_password`](#-vaultwarden--smtp_password)
 * [`service_enable`](#-vaultwarden--service_enable)
 * [`service_active`](#-vaultwarden--service_active)
-* [`ensure`](#-vaultwarden--ensure)
 
 ##### <a name="-vaultwarden--vw_user"></a>`vw_user`
 
@@ -215,14 +207,17 @@ will then likely fail). Only effective when manage_dependencies is true.
 
 Default value: `true`
 
-##### <a name="-vaultwarden--ensureinstallsandrunsvaultwarden-stopsand"></a>`ensureinstallsandrunsvaultwarden.stopsand`
+##### <a name="-vaultwarden--ensure"></a>`ensure`
 
-Data type: `'present''absent'`
+Data type: `Enum['present', 'absent']`
 
-removes the service, its unit file, the configuration (/etc/vaultwarden),
+Whether vaultwarden is installed: present installs and runs
+it, absent stops and removes the service, its unit file, the configuration (/etc/vaultwarden),
 the sources (vw_path) and the vaultwarden user/group. The data directory
 (data_dir: database, attachments, ...) is deliberately kept; remove it
 manually once you have a backup.
+
+Default value: `'present'`
 
 ##### <a name="-vaultwarden--web_vault"></a>`web_vault`
 
@@ -435,21 +430,12 @@ Keep the service running
 
 Default value: `true`
 
-##### <a name="-vaultwarden--ensure"></a>`ensure`
-
-Data type: `Enum['present', 'absent']`
-
-
-
-Default value: `'present'`
-
 ## Functions
 
 ### <a name="vaultwarden--env_escape"></a>`vaultwarden::env_escape`
 
 Type: Ruby 4.x API
 
-Quotes a value for safe use in a systemd EnvironmentFile.
 systemd treats backslash as an escape character and strips unquoted
 leading/trailing whitespace, so raw secrets containing '\' or '"' would
 be silently mangled before the service sees them. Wrapping the value in
@@ -457,7 +443,10 @@ double quotes with '\' and '"' escaped makes systemd hand it over verbatim.
 
 #### `vaultwarden::env_escape(String $str)`
 
-The vaultwarden::env_escape function.
+systemd treats backslash as an escape character and strips unquoted
+leading/trailing whitespace, so raw secrets containing '\' or '"' would
+be silently mangled before the service sees them. Wrapping the value in
+double quotes with '\' and '"' escaped makes systemd hand it over verbatim.
 
 Returns: `String` the double-quoted, escaped value
 
@@ -471,14 +460,15 @@ The value to quote
 
 Type: Ruby 4.x API
 
-Percent-encodes a string for safe use as a URI component,
-e.g. the userinfo (user/password) part of a DATABASE_URL. Unlike the
-removed stdlib uriescape, this also encodes reserved delimiters
+Meant for e.g. the userinfo (user/password) part of a DATABASE_URL. Unlike
+the removed stdlib uriescape, this also encodes reserved delimiters
 (@, :, /, ...), which is what a component needs.
 
 #### `vaultwarden::url_encode(String $str)`
 
-The vaultwarden::url_encode function.
+Meant for e.g. the userinfo (user/password) part of a DATABASE_URL. Unlike
+the removed stdlib uriescape, this also encodes reserved delimiters
+(@, :, /, ...), which is what a component needs.
 
 Returns: `String` the percent-encoded string
 
