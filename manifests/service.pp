@@ -9,13 +9,14 @@ class vaultwarden::service {
 
   if $vaultwarden::ensure == 'present' {
     file { $_env_file:
-      ensure  => 'file',
-      owner   => 'root',
-      group   => $vaultwarden::vw_group,
-      mode    => '0640',
-      content => epp('vaultwarden/vaultwarden.env.epp'),
-      require => File['/etc/vaultwarden'],
-      notify  => Systemd::Unit_file['vaultwarden.service'],
+      ensure    => 'file',
+      owner     => 'root',
+      group     => $vaultwarden::vw_group,
+      mode      => '0640',
+      content   => epp('vaultwarden/vaultwarden.env.epp'),
+      show_diff => false, # the file holds unwrapped secrets, keep them out of logs/reports
+      require   => File['/etc/vaultwarden'],
+      notify    => Systemd::Unit_file['vaultwarden.service'],
     }
 
     systemd::unit_file { 'vaultwarden.service':

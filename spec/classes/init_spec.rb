@@ -8,6 +8,7 @@ describe 'vaultwarden' do
       let(:facts) { os_facts }
 
       it { is_expected.to compile.with_all_deps }
+      it { is_expected.to contain_file('/etc/vaultwarden/vaultwarden.env').with_show_diff(false) }
 
       context 'with manage_db but no db_password' do
         let(:params) { { manage_db: true, db_backend: 'postgresql' } }
