@@ -33,6 +33,23 @@ describe 'vaultwarden' do
         )
       end
 
+      it 'downloads rustup-init verified against its published checksum' do
+        url = "https://static.rust-lang.org/rustup/dist/#{os_facts[:os]['hardware']}-unknown-linux-gnu/rustup-init"
+        is_expected.to contain_archive('/home/vaultwarden/rustup-init').with(
+          'source'        => url,
+          'checksum_url'  => "#{url}.sha256",
+          'checksum_type' => 'sha256',
+          'creates'       => '/home/vaultwarden/.cargo/bin/cargo',
+        )
+      end
+
+      it do
+        is_expected.to contain_exec('install rust toolchain').with(
+          'user'    => 'vaultwarden',
+          'creates' => '/home/vaultwarden/.cargo/bin/cargo',
+        ).that_comes_before('Exec[compile vaultwarden]')
+      end
+
       it do
         is_expected.to contain_exec('compile vaultwarden').with(
           'command' => 'cargo +stable build --release --features postgresql',

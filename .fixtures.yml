@@ -6,7 +6,6 @@ fixtures:
     stdlib: "https://github.com/puppetlabs/puppetlabs-stdlib.git"
     archive: "https://github.com/voxpupuli/puppet-archive.git"
     systemd: "https://github.com/voxpupuli/puppet-systemd.git"
-    rustup: "https://github.com/danielparks/puppet-rustup.git"
     logrotate: "https://github.com/voxpupuli/puppet-logrotate.git"
     # mysql and postgresql are soft dependencies of the module (only needed
     # when manage_db => true), pulled here for the unit/acceptance tests.

@@ -58,19 +58,45 @@ class vaultwarden::install {
       if $purge_distro_rustup {
         package { 'rustup':
           ensure => 'absent',
-          before => Rustup[$vw_user],
+          before => Exec['install rust toolchain'],
         }
       }
     }
 
-    # purge_targets must stay false: with no explicit targets it would remove the
-    # host target's std component, breaking compilation ("can't find crate for std").
-    rustup { $vw_user:
-      toolchains        => ['stable'],
-      default_toolchain => 'stable',
-      purge_toolchains  => true,
-      purge_targets     => false,
-      require           => User[$vw_user],
+    # Official rustup installer, verified against its published sha256. It runs
+    # once (creates), so nodes whose toolchain already exists are left untouched.
+    $_cargo_home   = "/home/${vw_user}/.cargo"
+    $_rustup_init  = "/home/${vw_user}/rustup-init"
+    $_rustup_url   = "https://static.rust-lang.org/rustup/dist/${facts['os']['hardware']}-unknown-linux-gnu/rustup-init"
+    $_rust_env     = [
+      "CARGO_HOME=${_cargo_home}",
+      "RUSTUP_HOME=/home/${vw_user}/.rustup",
+    ]
+
+    archive { $_rustup_init:
+      ensure        => 'present',
+      source        => $_rustup_url,
+      checksum_url  => "${_rustup_url}.sha256",
+      checksum_type => 'sha256',
+      creates       => "${_cargo_home}/bin/cargo",
+      require       => User[$vw_user],
+    }
+
+    # archive cannot set a mode; no ensure, so nothing is created once the
+    # installer has been removed
+    file { $_rustup_init:
+      mode    => '0755',
+      require => Archive[$_rustup_init],
+    }
+
+    exec { 'install rust toolchain':
+      command     => "${_rustup_init} -y --profile minimal --default-toolchain stable --no-modify-path && rm -f ${_rustup_init}",
+      provider    => 'shell',
+      user        => $vw_user,
+      environment => $_rust_env,
+      creates     => "${_cargo_home}/bin/cargo",
+      timeout     => 1800,
+      require     => File[$_rustup_init],
     }
 
     file { $vw_path:
@@ -102,16 +128,12 @@ class vaultwarden::install {
     exec { 'compile vaultwarden':
       command     => "cargo +stable build --release --features ${db_backend}",
       user        => $vw_user,
-      path        => ["/home/${vw_user}/.cargo/bin", '/usr/bin', '/bin'],
-      environment => [
-        "CARGO_HOME=/home/${vw_user}/.cargo",
-        "RUSTUP_HOME=/home/${vw_user}/.rustup",
-        'DEBIAN_FRONTEND=noninteractive',
-      ],
+      path        => ["${_cargo_home}/bin", '/usr/bin', '/bin'],
+      environment => $_rust_env + ['DEBIAN_FRONTEND=noninteractive'],
       cwd         => $_src_dir,
       creates     => "${_src_dir}/target/release/vaultwarden",
       timeout     => 0,
-      require     => [File[$_src_dir], Rustup[$vw_user]],
+      require     => [File[$_src_dir], Exec['install rust toolchain']],
     }
 
     file { $data_dir:

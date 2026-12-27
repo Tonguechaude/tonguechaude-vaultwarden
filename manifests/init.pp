@@ -24,7 +24,7 @@
 #   (curl, git, openssl, ...) are declared with stdlib::ensure_packages so they
 #   can coexist with declarations made elsewhere.
 # @param purge_distro_rustup Remove the distribution 'rustup' package, which
-#   conflicts with the per-user toolchains installed by the dp/rustup module.
+#   conflicts with the per-user Rust toolchain installed by the module.
 #   Set to false if you need the distro package for something else (compilation
 #   will then likely fail). Only effective when manage_dependencies is true.
 # @param ensure 'present' installs and runs vaultwarden. 'absent' stops and

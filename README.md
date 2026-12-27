@@ -25,8 +25,8 @@ compiled from source, with the prebuilt web-vault frontend.
 This module:
 
 * downloads a vaultwarden release tarball and **compiles it from source** on
-  the node (with a per-user Rust toolchain managed by
-  [dp/rustup](https://forge.puppet.com/modules/dp/rustup)), with the database
+  the node (with a per-user Rust toolchain installed by the official
+  `rustup-init`, checksum-verified), with the database
   backend of your choice: `postgresql`, `mysql` or `sqlite`;
 * installs the matching prebuilt
   [web-vault](https://github.com/dani-garcia/bw_web_builds) frontend;
@@ -66,7 +66,7 @@ toolchain on the node. Subsequent runs are no-ops.
 ### Setup requirements
 
 * Ubuntu 24.04 or 26.04 with OpenVox 7 or 8;
-* hard dependencies: `puppetlabs/stdlib`, `puppet/archive`, `dp/rustup`,
+* hard dependencies: `puppetlabs/stdlib`, `puppet/archive`,
   `puppet/systemd`, `puppet/logrotate`;
 * soft dependencies (only needed with `manage_db => true`):
   `puppetlabs/postgresql` or `puppetlabs/mysql`. On an OS release newer than
